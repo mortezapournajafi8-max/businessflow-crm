@@ -15367,7 +15367,7 @@ Error generating stack: ` +
     x = v();
 b.createRoot(document.getElementById(`app`)).render(
     x.jsx(function () {
-        let [e, t] = y.useState(`en`),
+        let [e, t] = y.useState(() => { try { return localStorage.getItem("businessflow-language") === "fa" ? "fa" : "en"; } catch { return "en"; } }),
             [n, r] = y.useState([]),
             [i, a] = y.useState(!0),
             [o, s] = y.useState([]),
@@ -15428,7 +15428,7 @@ b.createRoot(document.getElementById(`app`)).render(
                         return e.json();
                     })
                     .then((e) => r(e))
-                    .catch(() => ye(`Could not load customers.`))
+                    .catch(() => ye((language === `fa` ? `بارگذاری مشتریان انجام نشد.` : `Could not load customers.`)))
                     .finally(() => a(!1));
             },
             vt = async () => {
@@ -15444,7 +15444,7 @@ b.createRoot(document.getElementById(`app`)).render(
                     l(!1);
                 }
             };
-        y.useEffect(() => {
+        y.useEffect(() => { try { localStorage.setItem("businessflow-language", e); } catch {} }, [e]);y.useEffect(() => {
             (_t(), vt(), gt());
         }, []);
         let yt = async (e) => {
@@ -15456,7 +15456,7 @@ b.createRoot(document.getElementById(`app`)).render(
                         n = await t.json();
                     if (!t.ok)
                         throw Error(
-                            n.message || `Could not complete reminder.`,
+                            n.message || (language === `fa` ? `تکمیل یادآوری انجام نشد.` : `Could not complete reminder.`),
                         );
                     (s((t) => t.filter((t) => t.id !== e)),
                         nt((t) => t.map((t) => (t.id === e ? n : t))),
@@ -15496,7 +15496,7 @@ b.createRoot(document.getElementById(`app`)).render(
                         }),
                         t = await e.json();
                     if (!e.ok)
-                        throw Error(t.message || `Could not save customer.`);
+                        throw Error(t.message || (language === `fa` ? `ذخیره مشتری انجام نشد.` : `Could not save customer.`));
                     (r((e) => [t, ...e]), bt(), gt());
                 } catch (e) {
                     ye(e.message);
@@ -15536,7 +15536,7 @@ b.createRoot(document.getElementById(`app`)).render(
                         }),
                         t = await e.json();
                     if (!e.ok)
-                        throw Error(t.message || `Could not update customer.`);
+                        throw Error(t.message || (language === `fa` ? `به‌روزرسانی مشتری انجام نشد.` : `Could not update customer.`));
                     (r((e) => e.map((e) => (e.id === w ? t : e))), bt(), gt());
                 } catch (e) {
                     ye(e.message);
@@ -15563,7 +15563,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                 })
                             ).ok
                         )
-                            throw Error(`Could not update selected customers.`);
+                            throw Error((language === `fa` ? `به‌روزرسانی مشتریان انتخاب‌شده انجام نشد.` : `Could not update selected customers.`));
                         (r((t) =>
                             t.map((t) =>
                                 me.includes(t.id) ? { ...t, status: e } : t,
@@ -15582,7 +15582,7 @@ b.createRoot(document.getElementById(`app`)).render(
                 if (
                     !(me.length === 0 || ge) &&
                     window.confirm(
-                        `Are you sure you want to delete ${me.length} selected customers?`,
+                        (language === `fa` ? `آیا از حذف ${me.length} مشتری انتخاب‌شده اطمینان دارید؟` : `Are you sure you want to delete ${me.length} selected customers?`),
                     )
                 ) {
                     (_e(!0), ye(``));
@@ -15599,7 +15599,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                 })
                             ).ok
                         )
-                            throw Error(`Could not delete selected customers.`);
+                            throw Error((language === `fa` ? `حذف مشتریان انتخاب‌شده انجام نشد.` : `Could not delete selected customers.`));
                         (r((e) => e.filter((e) => !me.includes(e.id))),
                             dn(),
                             gt());
@@ -15613,7 +15613,7 @@ b.createRoot(document.getElementById(`app`)).render(
             Et = async (e) => {
                 if (
                     window.confirm(
-                        `Are you sure you want to delete this customer?`,
+                        (language === `fa` ? `آیا از حذف این مشتری اطمینان دارید؟` : `Are you sure you want to delete this customer?`),
                     )
                 ) {
                     ye(``);
@@ -15626,7 +15626,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                 })
                             ).ok
                         )
-                            throw Error(`Could not delete customer.`);
+                            throw Error((language === `fa` ? `حذف مشتری انجام نشد.` : `Could not delete customer.`));
                         (r((t) => t.filter((t) => t.id !== e)),
                             Ee === e && (et(null), nt([])),
                             gt());
@@ -15643,7 +15643,7 @@ b.createRoot(document.getElementById(`app`)).render(
                         }),
                         n = await t.json();
                     if (!t.ok)
-                        throw Error(n.message || `Could not load follow-ups.`);
+                        throw Error(n.message || (language === `fa` ? `بارگذاری پیگیری‌ها انجام نشد.` : `Could not load follow-ups.`));
                     nt(n);
                 } catch (e) {
                     st(e.message);
@@ -15682,7 +15682,7 @@ b.createRoot(document.getElementById(`app`)).render(
                             t = await e.json();
                         if (!e.ok)
                             throw Error(
-                                t.message || `Could not save follow-up.`,
+                                t.message || (language === `fa` ? `ذخیره پیگیری انجام نشد.` : `Could not save follow-up.`),
                             );
                         (nt((e) => [t, ...e]),
                             dt(``),
@@ -15794,7 +15794,7 @@ b.createRoot(document.getElementById(`app`)).render(
                         l.some((e) => e.trim() !== ``) && n.push(l),
                         n.length < 2)
                     )
-                        throw Error(`CSV file has no customer records.`);
+                        throw Error((language === `fa` ? `فایل CSV هیچ اطلاعات مشتری ندارد.` : `CSV file has no customer records.`));
                     let f = n[0].map((e) =>
                         e
                             .replace(/^\uFEFF/, ``)
@@ -15802,7 +15802,7 @@ b.createRoot(document.getElementById(`app`)).render(
                             .toLowerCase(),
                     );
                     if (!f.includes(`name`))
-                        throw Error(`CSV must contain a Name column.`);
+                        throw Error((language === `fa` ? `فایل CSV باید دارای ستون Name باشد.` : `CSV must contain a Name column.`));
                     for (let e of n.slice(1)) {
                         let t = {};
                         if (
@@ -15857,17 +15857,25 @@ b.createRoot(document.getElementById(`app`)).render(
                     }
                     (await Promise.all([_t(), gt()]),
                         Te(
-                            `Import completed: ${r} imported, ${a} duplicates skipped, ${i} failed.`,
+                            (language === `fa` ? `ورود اطلاعات انجام شد: ${r} مشتری وارد شد، ${a} مورد تکراری نادیده گرفته شد و ${i} مورد ناموفق بود.` : `Import completed: ${r} imported, ${a} duplicates skipped, ${i} failed.`),
                         ));
                 } catch (e) {
-                    ye(e.message || `Could not import CSV file.`);
+                    ye(e.message || (language === `fa` ? `ورود فایل CSV انجام نشد.` : `Could not import CSV file.`));
                 } finally {
                     (Ce(!1), (e.target.value = ``));
                 }
             },
             mn = () => {
                 let e = [
-                        [
+                        language === `fa` ? [
+                            `نام`,
+                            `ایمیل`,
+                            `شرکت`,
+                            `تلفن`,
+                            `آدرس`,
+                            `یادداشت‌ها`,
+                            `وضعیت`,
+                        ] : [
                             `Name`,
                             `Email`,
                             `Company`,
@@ -15905,9 +15913,10 @@ b.createRoot(document.getElementById(`app`)).render(
                     URL.revokeObjectURL(n));
             },
             hn = (e) => (e ? new Date(e).toLocaleString() : `Not specified`);
+            const language = e;
         return x.jsxs(`div`, {
             className: `crm-app`,
-            dir: e === `fa` ? `rtl` : `ltr`,
+            dir: language === `fa` ? `rtl` : `ltr`,
             lang: e,
             children: [
                 x.jsx(`style`, {
@@ -16056,6 +16065,19 @@ b.createRoot(document.getElementById(`app`)).render(
                 .input:focus, .textarea:focus, .search-input:focus {
                     border-color: #3980e8;
                     box-shadow: 0 0 0 3px #e9f2ff;
+                }
+                input[type="datetime-local"] {
+                    display: block;
+                    min-height: 46px;
+                    cursor: pointer;
+                    color-scheme: light;
+                    -webkit-appearance: auto;
+                    appearance: auto;
+                }
+                input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+                    display: block;
+                    opacity: 1;
+                    cursor: pointer;
                 }
                 .textarea {
                     resize: vertical;
@@ -16220,6 +16242,37 @@ b.createRoot(document.getElementById(`app`)).render(
                     .stat-number { font-size: 25px; }
                     .customer-list { grid-template-columns: 1fr; }
                     .toolbar { flex-direction: column; }
+                    .crm-app, .main-area, .panel, .customer-card {
+                        min-width: 0;
+                        max-width: 100%;
+                        box-sizing: border-box;
+                    }
+                    .main-area { overflow-x: hidden; }
+                    .panel { padding: 16px; }
+                    .input, .textarea, .search-input, select {
+                        max-width: 100%;
+                        box-sizing: border-box;
+                        min-height: 44px;
+                    }
+                    .btn, .actions button {
+                        min-height: 42px;
+                        max-width: 100%;
+                    }
+                    .toolbar > *, .actions > * {
+                        min-width: 0;
+                    }
+                    .toolbar .btn, .toolbar .search-input {
+                        width: 100%;
+                    }
+                    .customer-card { padding: 15px; }
+                    .customer-info { overflow-wrap: anywhere; }
+                }
+                @media(max-width: 380px) {
+                    .dashboard-grid { grid-template-columns: 1fr; }
+                    .main-area { padding: 15px 10px; }
+                    .topbar h1 { font-size: 21px; }
+                    .section-title { font-size: 17px; }
+                    .panel { padding: 13px; }
                 }
             `,
                 }),
@@ -16231,37 +16284,37 @@ b.createRoot(document.getElementById(`app`)).render(
                             children: [
                                 `BusinessFlow`,
                                 x.jsx(`small`, {
-                                    children: `Customer Relationship Management`,
+                                    children: language === `fa` ? `مدیریت ارتباط با مشتریان` : `Customer Relationship Management`,
                                 }),
                             ],
                         }),
                         x.jsx(`div`, {
                             className: `nav-title`,
-                            children: `WORKSPACE`,
+                            children: language === `fa` ? `فضای کاری` : `WORKSPACE`,
                         }),
                         x.jsx(`a`, {
                             className: `nav-link active`,
                             href: `#dashboard`,
-                            children: `▦ Dashboard`,
+                            children: language === `fa` ? `▦ داشبورد` : `▦ Dashboard`,
                         }),
                         x.jsx(`a`, {
                             className: `nav-link`,
                             href: `#customers`,
-                            children: `♙ Customers`,
+                            children: language === `fa` ? `♙ مشتریان` : `♙ Customers`,
                         }),
                         x.jsx(`a`, {
                             className: `nav-link`,
                             href: `#reminders`,
-                            children: `◷ Reminders`,
+                            children: language === `fa` ? `◷ یادآوری‌ها` : `◷ Reminders`,
                         }),
                         x.jsx(`div`, {
                             className: `nav-title`,
-                            children: `MANAGEMENT`,
+                            children: language === `fa` ? `مدیریت` : `MANAGEMENT`,
                         }),
                         x.jsx(`a`, {
                             className: `nav-link`,
                             href: `#add-customer`,
-                            children: `+ Add Customer`,
+                            children: (language === `fa` ? `+ افزودن مشتری` : `+ Add Customer`),
                         }),
                     ],
                 }),
@@ -16274,17 +16327,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                 x.jsxs(`div`, {
                                     children: [
                                         x.jsx(`h1`, {
-                                            children: `Business Overview`,
+                                            children: language === `fa` ? `نمای کلی کسب‌وکار` : `Business Overview`,
                                         }),
                                         x.jsx(`p`, {
-                                            children: `Welcome to your customer management workspace.`,
+                                            children: language === `fa` ? `به فضای مدیریت مشتریان خود خوش آمدید.` : `Welcome to your customer management workspace.`,
                                         }),
                                     ],
                                 }),
-                                x.jsx(`div`, {
-                                    className: `profile`,
-                                    children: `BusinessFlow CRM`,
-                                }),
+                                x.jsxs(`div`, { style: { display: `flex`, alignItems: `center`, gap: `12px` }, children: [x.jsx(`div`, { className: `profile`, children: `BusinessFlow CRM` }), x.jsx(`button`, { type: `button`, onClick: () => t(e === `en` ? `fa` : `en`), style: { padding: `9px 14px`, borderRadius: `8px`, border: `1px solid #dbe5f2`, background: `#ffffff`, color: `#1267e8`, cursor: `pointer`, fontWeight: 600 }, children: e === `en` ? `فارسی` : `English` })] }),
                             ],
                         }),
                         x.jsxs(`section`, {
@@ -16292,7 +16342,7 @@ b.createRoot(document.getElementById(`app`)).render(
                             children: [
                                 x.jsx(`h2`, {
                                     className: `section-title`,
-                                    children: `Dashboard Overview`,
+                                    children: language === `fa` ? `نمای کلی داشبورد` : `Dashboard Overview`,
                                 }),
                                 x.jsxs(`div`, {
                                     className: `dashboard-grid`,
@@ -16302,7 +16352,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                             children: [
                                                 x.jsx(`p`, {
                                                     className: `stat-label`,
-                                                    children: `Total Customers`,
+                                                    children: language === `fa` ? `تعداد کل مشتریان` : `Total Customers`,
                                                 }),
                                                 x.jsx(`h2`, {
                                                     className: `stat-number`,
@@ -16312,7 +16362,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                 }),
                                                 x.jsx(`span`, {
                                                     className: `stat-description`,
-                                                    children: `All registered customers`,
+                                                    children: language === `fa` ? `تمام مشتریان ثبت‌شده` : `All registered customers`,
                                                 }),
                                             ],
                                         }),
@@ -16321,7 +16371,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                             children: [
                                                 x.jsx(`p`, {
                                                     className: `stat-label`,
-                                                    children: `Active Customers`,
+                                                    children: language === `fa` ? `مشتریان فعال` : `Active Customers`,
                                                 }),
                                                 x.jsx(`h2`, {
                                                     className: `stat-number`,
@@ -16331,7 +16381,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                 }),
                                                 x.jsx(`span`, {
                                                     className: `stat-description`,
-                                                    children: `Currently active`,
+                                                    children: language === `fa` ? `در حال حاضر فعال` : `Currently active`,
                                                 }),
                                             ],
                                         }),
@@ -16340,7 +16390,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                             children: [
                                                 x.jsx(`p`, {
                                                     className: `stat-label`,
-                                                    children: `Pending Reminders`,
+                                                    children: language === `fa` ? `یادآوری‌های در انتظار` : `Pending Reminders`,
                                                 }),
                                                 x.jsx(`h2`, {
                                                     className: `stat-number`,
@@ -16350,7 +16400,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                 }),
                                                 x.jsx(`span`, {
                                                     className: `stat-description`,
-                                                    children: `Upcoming follow-ups`,
+                                                    children: language === `fa` ? `پیگیری‌های پیشِ رو` : `Upcoming follow-ups`,
                                                 }),
                                             ],
                                         }),
@@ -16359,7 +16409,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                             children: [
                                                 x.jsx(`p`, {
                                                     className: `stat-label`,
-                                                    children: `Completed Follow-ups`,
+                                                    children: language === `fa` ? `پیگیری‌های تکمیل‌شده` : `Completed Follow-ups`,
                                                 }),
                                                 x.jsx(`h2`, {
                                                     className: `stat-number`,
@@ -16369,7 +16419,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                 }),
                                                 x.jsx(`span`, {
                                                     className: `stat-description`,
-                                                    children: `Completed activities`,
+                                                    children: language === `fa` ? `فعالیت‌های تکمیل‌شده` : `Completed activities`,
                                                 }),
                                             ],
                                         }),
@@ -16382,18 +16432,18 @@ b.createRoot(document.getElementById(`app`)).render(
                             children: [
                                 x.jsx(`h2`, {
                                     className: `section-title`,
-                                    children: `Upcoming Reminders`,
+                                    children: language === `fa` ? `یادآوری‌های پیشِ رو` : `Upcoming Reminders`,
                                 }),
                                 x.jsx(`div`, {
                                     className: `panel`,
                                     children: c
                                         ? x.jsx(`p`, {
-                                              children: `Loading reminders...`,
+                                              children: language === `fa` ? `در حال بارگذاری یادآوری‌ها...` : `Loading reminders...`,
                                           })
                                         : o.length === 0
                                           ? x.jsx(`div`, {
                                                 className: `empty-state`,
-                                                children: `No upcoming reminders. You're all caught up!`,
+                                                children: language === `fa` ? `یادآوری جدیدی وجود ندارد. همه موارد را انجام داده‌اید!` : `No upcoming reminders. You're all caught up!`,
                                             })
                                           : o.map((e) =>
                                                 x.jsxs(
@@ -16420,7 +16470,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                     x.jsx(
                                                                         `strong`,
                                                                         {
-                                                                            children: `Type:`,
+                                                                            children: language === `fa` ? `نوع:` : `Type:`,
                                                                         },
                                                                     ),
                                                                     ` `,
@@ -16432,7 +16482,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                     x.jsx(
                                                                         `strong`,
                                                                         {
-                                                                            children: `Description:`,
+                                                                            children: language === `fa` ? `شرح:` : `Description:`,
                                                                         },
                                                                     ),
                                                                     ` `,
@@ -16444,7 +16494,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                     x.jsx(
                                                                         `strong`,
                                                                         {
-                                                                            children: `Date:`,
+                                                                            children: language === `fa` ? `تاریخ:` : `Date:`,
                                                                         },
                                                                     ),
                                                                     ` `,
@@ -16458,7 +16508,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                 type: `button`,
                                                                 onClick: () =>
                                                                     yt(e.id),
-                                                                children: `Mark as Completed`,
+                                                                children: language === `fa` ? `تکمیل یادآوری` : `Mark as Completed`,
                                                             }),
                                                         ],
                                                     },
@@ -16473,7 +16523,7 @@ b.createRoot(document.getElementById(`app`)).render(
                             children: [
                                 x.jsx(`h2`, {
                                     className: `section-title`,
-                                    children: `Customer Management`,
+                                    children: language === `fa` ? `مدیریت مشتریان` : `Customer Management`,
                                 }),
                                 x.jsxs(`div`, {
                                     className: `content-grid`,
@@ -16484,15 +16534,15 @@ b.createRoot(document.getElementById(`app`)).render(
                                             children: [
                                                 x.jsx(`h3`, {
                                                     children: w
-                                                        ? `Edit Customer`
-                                                        : `Add New Customer`,
+                                                        ? (language === `fa` ? `ویرایش مشتری` : `Edit Customer`)
+                                                        : (language === `fa` ? `افزودن مشتری جدید` : `Add New Customer`),
                                                 }),
                                                 x.jsxs(`form`, {
                                                     onSubmit: w ? Ct : xt,
                                                     children: [
                                                         x.jsx(`input`, {
                                                             className: `input`,
-                                                            placeholder: `Customer name *`,
+                                                            placeholder: language === `fa` ? `نام مشتری *` : `Customer name *`,
                                                             value: m,
                                                             onChange: (e) =>
                                                                 h(
@@ -16504,7 +16554,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         x.jsx(`input`, {
                                                             className: `input`,
                                                             type: `email`,
-                                                            placeholder: `Email address`,
+                                                            placeholder: language === `fa` ? `آدرس ایمیل` : `Email address`,
                                                             value: g,
                                                             onChange: (e) =>
                                                                 _(
@@ -16514,7 +16564,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         }),
                                                         x.jsx(`input`, {
                                                             className: `input`,
-                                                            placeholder: `Company`,
+                                                            placeholder: language === `fa` ? `شرکت` : `Company`,
                                                             value: v,
                                                             onChange: (e) =>
                                                                 b(
@@ -16524,7 +16574,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         }),
                                                         x.jsx(`input`, {
                                                             className: `input`,
-                                                            placeholder: `Phone number`,
+                                                            placeholder: language === `fa` ? `شماره تلفن` : `Phone number`,
                                                             value: ee,
                                                             onChange: (e) =>
                                                                 te(
@@ -16534,7 +16584,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         }),
                                                         x.jsx(`textarea`, {
                                                             className: `textarea`,
-                                                            placeholder: `Customer address`,
+                                                            placeholder: language === `fa` ? `آدرس مشتری` : `Customer address`,
                                                             value: S,
                                                             onChange: (e) =>
                                                                 ne(
@@ -16545,7 +16595,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         }),
                                                         x.jsx(`textarea`, {
                                                             className: `textarea`,
-                                                            placeholder: `Customer notes`,
+                                                            placeholder: language === `fa` ? `یادداشت‌های مشتری` : `Customer notes`,
                                                             value: C,
                                                             onChange: (e) =>
                                                                 re(
@@ -16556,7 +16606,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         }),
                                                         x.jsx(`label`, {
                                                             className: `label`,
-                                                            children: `Customer Status`,
+                                                            children: language === `fa` ? `وضعیت مشتری` : `Customer Status`,
                                                         }),
                                                         x.jsxs(`select`, {
                                                             className: `input`,
@@ -16571,14 +16621,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                     `option`,
                                                                     {
                                                                         value: `active`,
-                                                                        children: `Active`,
+                                                                        children: language === `fa` ? `فعال` : (language === `fa` ? `فعال` : `Active`),
                                                                     },
                                                                 ),
                                                                 x.jsx(
                                                                     `option`,
                                                                     {
                                                                         value: `inactive`,
-                                                                        children: `Inactive`,
+                                                                        children: language === `fa` ? `غیرفعال` : `Inactive`,
                                                                     },
                                                                 ),
                                                             ],
@@ -16587,10 +16637,10 @@ b.createRoot(document.getElementById(`app`)).render(
                                                             className: `btn`,
                                                             disabled: be,
                                                             children: be
-                                                                ? `Saving...`
+                                                                ? (language === `fa` ? `در حال ذخیره...` : `Saving...`)
                                                                 : w
                                                                   ? `Update Customer`
-                                                                  : `+ Add Customer`,
+                                                                  : (language === `fa` ? `+ افزودن مشتری` : `+ Add Customer`),
                                                         }),
                                                         w &&
                                                             x.jsx(`button`, {
@@ -16600,7 +16650,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                     marginLeft: 8,
                                                                 },
                                                                 onClick: bt,
-                                                                children: `Cancel`,
+                                                                children: language === `fa` ? `انصراف` : `Cancel`,
                                                             }),
                                                     ],
                                                 }),
@@ -16617,7 +16667,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                 children: [
                                                     x.jsxs(`h3`, {
                                                         children: [
-                                                            `Customers`,
+                                                            language === `fa` ? `مشتریان` : `Customers`,
                                                             ` `,
                                                             x.jsxs(`span`, {
                                                                 style: {
@@ -16627,7 +16677,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                 children: [
                                                                     `(`,
                                                                     n.length,
-                                                                    ` total)`,
+                                                                    language === `fa` ? ` مورد)` : ` total)`,
                                                                 ],
                                                             }),
                                                         ],
@@ -16637,7 +16687,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                         children: [
                                                             x.jsx(`input`, {
                                                                 className: `search-input`,
-                                                                placeholder: `Search customers...`,
+                                                                placeholder: language === `fa` ? `جست‌وجوی مشتریان...` : `Search customers...`,
                                                                 value: oe,
                                                                 onChange: (e) =>
                                                                     se(
@@ -16658,21 +16708,21 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                         `option`,
                                                                         {
                                                                             value: `all`,
-                                                                            children: `All Statuses`,
+                                                                            children: language === `fa` ? `همه وضعیت‌ها` : `All Statuses`,
                                                                         },
                                                                     ),
                                                                     x.jsx(
                                                                         `option`,
                                                                         {
                                                                             value: `active`,
-                                                                            children: `Active`,
+                                                                            children: language === `fa` ? `فعال` : (language === `fa` ? `فعال` : `Active`),
                                                                         },
                                                                     ),
                                                                     x.jsx(
                                                                         `option`,
                                                                         {
                                                                             value: `inactive`,
-                                                                            children: `Inactive`,
+                                                                            children: language === `fa` ? `غیرفعال` : `Inactive`,
                                                                         },
                                                                     ),
                                                                 ],
@@ -16690,28 +16740,28 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                         `option`,
                                                                         {
                                                                             value: `newest`,
-                                                                            children: `Newest First`,
+                                                                            children: language === `fa` ? `جدیدترین ابتدا` : `Newest First`,
                                                                         },
                                                                     ),
                                                                     x.jsx(
                                                                         `option`,
                                                                         {
                                                                             value: `oldest`,
-                                                                            children: `Oldest First`,
+                                                                            children: language === `fa` ? `قدیمی‌ترین ابتدا` : `Oldest First`,
                                                                         },
                                                                     ),
                                                                     x.jsx(
                                                                         `option`,
                                                                         {
                                                                             value: `name-az`,
-                                                                            children: `Name A-Z`,
+                                                                            children: language === `fa` ? `نام از الف تا ی` : `Name A-Z`,
                                                                         },
                                                                     ),
                                                                     x.jsx(
                                                                         `option`,
                                                                         {
                                                                             value: `name-za`,
-                                                                            children: `Name Z-A`,
+                                                                            children: language === `fa` ? `نام از ی تا الف` : `Name Z-A`,
                                                                         },
                                                                     ),
                                                                 ],
@@ -16769,14 +16819,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                 className: `btn`,
                                                                 type: `button`,
                                                                 onClick: mn,
-                                                                children: `Export CSV`,
+                                                                children: language === `fa` ? `خروجی CSV` : `Export CSV`,
                                                             }),
                                                             x.jsxs(`label`, {
                                                                 className: `btn btn-secondary`,
                                                                 children: [
                                                                     Se
                                                                         ? `Importing...`
-                                                                        : `Import CSV`,
+                                                                        : (language === `fa` ? `ورود فایل CSV` : `Import CSV`),
                                                                     x.jsx(
                                                                         `input`,
                                                                         {
@@ -16805,12 +16855,12 @@ b.createRoot(document.getElementById(`app`)).render(
                                                     i
                                                         ? x.jsx(`div`, {
                                                               className: `empty-state`,
-                                                              children: `Loading customers...`,
+                                                              children: language === `fa` ? `در حال بارگذاری مشتریان...` : `Loading customers...`,
                                                           })
                                                         : rn.length === 0
                                                           ? x.jsx(`div`, {
                                                                 className: `empty-state`,
-                                                                children: `No matching customers found.`,
+                                                                children: language === `fa` ? `هیچ مشتری مطابق با جست‌وجو پیدا نشد.` : `No matching customers found.`,
                                                             })
                                                           : x.jsxs(x.Fragment, {
                                                                 children: [
@@ -16862,7 +16912,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                 ge,
                                                                                                         },
                                                                                                     ),
-                                                                                                    `Select all on page`,
+                                                                                                    language === `fa` ? `انتخاب همه موارد این صفحه` : `Select all on page`,
                                                                                                 ],
                                                                                         },
                                                                                     ),
@@ -16872,7 +16922,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                             children:
                                                                                                 [
                                                                                                     me.length,
-                                                                                                    ` selected`,
+                                                                                                    language === `fa` ? ` مورد انتخاب‌شده` : ` selected`,
                                                                                                 ],
                                                                                         },
                                                                                     ),
@@ -16890,7 +16940,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                 me.length ===
                                                                                                     0 ||
                                                                                                 ge,
-                                                                                            children: `Set Active`,
+                                                                                            children: language === `fa` ? `فعال‌سازی` : `Set Active`,
                                                                                         },
                                                                                     ),
                                                                                     x.jsx(
@@ -16907,7 +16957,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                 me.length ===
                                                                                                     0 ||
                                                                                                 ge,
-                                                                                            children: `Set Inactive`,
+                                                                                            children: language === `fa` ? `غیرفعال‌سازی` : `Set Inactive`,
                                                                                         },
                                                                                     ),
                                                                                     x.jsx(
@@ -16921,7 +16971,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                 me.length ===
                                                                                                     0 ||
                                                                                                 ge,
-                                                                                            children: `Delete Selected`,
+                                                                                            children: language === `fa` ? `حذف موارد انتخاب‌شده` : `Delete Selected`,
                                                                                         },
                                                                                     ),
                                                                                     x.jsx(
@@ -16935,14 +16985,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                 me.length ===
                                                                                                     0 ||
                                                                                                 ge,
-                                                                                            children: `Clear Selection`,
+                                                                                            children: language === `fa` ? `لغو انتخاب` : `Clear Selection`,
                                                                                         },
                                                                                     ),
                                                                                     ge &&
                                                                                         x.jsx(
                                                                                             `span`,
                                                                                             {
-                                                                                                children: `Processing...`,
+                                                                                                children: language === `fa` ? `در حال پردازش...` : `Processing...`,
                                                                                             },
                                                                                         ),
                                                                                 ],
@@ -16992,7 +17042,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                     ge,
                                                                                                                             },
                                                                                                                         ),
-                                                                                                                        `Select customer`,
+                                                                                                                        language === `fa` ? `انتخاب مشتری` : `Select customer`,
                                                                                                                     ],
                                                                                                             },
                                                                                                         ),
@@ -17017,12 +17067,12 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         x.jsx(
                                                                                                                                             `strong`,
                                                                                                                                             {
-                                                                                                                                                children: `Email:`,
+                                                                                                                                                children: language === `fa` ? `ایمیل:` : `Email:`,
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                         ` `,
                                                                                                                                         e.email ||
-                                                                                                                                            `No email`,
+                                                                                                                                            (language === `fa` ? `بدون ایمیل` : `No email`),
                                                                                                                                     ],
                                                                                                                             },
                                                                                                                         ),
@@ -17034,12 +17084,12 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         x.jsx(
                                                                                                                                             `strong`,
                                                                                                                                             {
-                                                                                                                                                children: `Company:`,
+                                                                                                                                                children: language === `fa` ? `شرکت:` : `Company:`,
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                         ` `,
                                                                                                                                         e.company ||
-                                                                                                                                            `No company`,
+                                                                                                                                            (language === `fa` ? `بدون شرکت` : `No company`),
                                                                                                                                     ],
                                                                                                                             },
                                                                                                                         ),
@@ -17051,12 +17101,12 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         x.jsx(
                                                                                                                                             `strong`,
                                                                                                                                             {
-                                                                                                                                                children: `Phone:`,
+                                                                                                                                                children: language === `fa` ? `تلفن:` : `Phone:`,
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                         ` `,
                                                                                                                                         e.phone ||
-                                                                                                                                            `No phone`,
+                                                                                                                                            (language === `fa` ? `بدون شماره تلفن` : `No phone`),
                                                                                                                                     ],
                                                                                                                             },
                                                                                                                         ),
@@ -17068,12 +17118,12 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         x.jsx(
                                                                                                                                             `strong`,
                                                                                                                                             {
-                                                                                                                                                children: `Address:`,
+                                                                                                                                                children: language === `fa` ? `آدرس:` : `Address:`,
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                         ` `,
                                                                                                                                         e.address ||
-                                                                                                                                            `No address`,
+                                                                                                                                            (language === `fa` ? `بدون آدرس` : `No address`),
                                                                                                                                     ],
                                                                                                                             },
                                                                                                                         ),
@@ -17085,12 +17135,12 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         x.jsx(
                                                                                                                                             `strong`,
                                                                                                                                             {
-                                                                                                                                                children: `Notes:`,
+                                                                                                                                                children: language === `fa` ? `یادداشت‌ها:` : `Notes:`,
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                         ` `,
                                                                                                                                         e.notes ||
-                                                                                                                                            `No notes`,
+                                                                                                                                            (language === `fa` ? `بدون یادداشت` : `No notes`),
                                                                                                                                     ],
                                                                                                                             },
                                                                                                                         ),
@@ -17102,7 +17152,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         x.jsx(
                                                                                                                                             `strong`,
                                                                                                                                             {
-                                                                                                                                                children: `Status:`,
+                                                                                                                                                children: language === `fa` ? `وضعیت:` : `Status:`,
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                         ` `,
@@ -17113,8 +17163,8 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                 children:
                                                                                                                                                     e.status ===
                                                                                                                                                     `inactive`
-                                                                                                                                                        ? `Inactive`
-                                                                                                                                                        : `Active`,
+                                                                                                                                                        ? (language === `fa` ? `غیرفعال` : `Inactive`)
+                                                                                                                                                        : (language === `fa` ? `فعال` : `Active`),
                                                                                                                                             },
                                                                                                                                         ),
                                                                                                                                     ],
@@ -17139,7 +17189,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         St(
                                                                                                                                             e,
                                                                                                                                         ),
-                                                                                                                                children: `Edit`,
+                                                                                                                                children: language === `fa` ? `ویرایش` : `Edit`,
                                                                                                                             },
                                                                                                                         ),
                                                                                                                         x.jsx(
@@ -17152,7 +17202,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         Et(
                                                                                                                                             e.id,
                                                                                                                                         ),
-                                                                                                                                children: `Delete`,
+                                                                                                                                children: language === `fa` ? `حذف` : `Delete`,
                                                                                                                             },
                                                                                                                         ),
                                                                                                                         x.jsx(
@@ -17168,8 +17218,8 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                 children:
                                                                                                                                     Ee ===
                                                                                                                                     e.id
-                                                                                                                                        ? `Hide History`
-                                                                                                                                        : `Follow-up History`,
+                                                                                                                                        ? (language === `fa` ? `پنهان کردن تاریخچه` : `Hide History`)
+                                                                                                                                        : (language === `fa` ? `تاریخچه پیگیری` : `Follow-up History`),
                                                                                                                             },
                                                                                                                         ),
                                                                                                                     ],
@@ -17186,7 +17236,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                             x.jsx(
                                                                                                                                 `h4`,
                                                                                                                                 {
-                                                                                                                                    children: `Follow-up History`,
+                                                                                                                                    children: (language === `fa` ? `تاریخچه پیگیری` : `Follow-up History`),
                                                                                                                                 },
                                                                                                                             ),
                                                                                                                             x.jsxs(
@@ -17200,7 +17250,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                 `label`,
                                                                                                                                                 {
                                                                                                                                                     className: `label`,
-                                                                                                                                                    children: `Follow-up Type`,
+                                                                                                                                                    children: language === `fa` ? `نوع پیگیری` : `Follow-up Type`,
                                                                                                                                                 },
                                                                                                                                             ),
                                                                                                                                             x.jsxs(
@@ -17223,28 +17273,28 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                                 `option`,
                                                                                                                                                                 {
                                                                                                                                                                     value: `call`,
-                                                                                                                                                                    children: `Phone Call`,
+                                                                                                                                                                    children: language === `fa` ? `تماس تلفنی` : `Phone Call`,
                                                                                                                                                                 },
                                                                                                                                                             ),
                                                                                                                                                             x.jsx(
                                                                                                                                                                 `option`,
                                                                                                                                                                 {
                                                                                                                                                                     value: `email`,
-                                                                                                                                                                    children: `Email`,
+                                                                                                                                                                    children: language === `fa` ? `ایمیل` : `Email`,
                                                                                                                                                                 },
                                                                                                                                                             ),
                                                                                                                                                             x.jsx(
                                                                                                                                                                 `option`,
                                                                                                                                                                 {
                                                                                                                                                                     value: `meeting`,
-                                                                                                                                                                    children: `Meeting`,
+                                                                                                                                                                    children: language === `fa` ? `جلسه` : `Meeting`,
                                                                                                                                                                 },
                                                                                                                                                             ),
                                                                                                                                                             x.jsx(
                                                                                                                                                                 `option`,
                                                                                                                                                                 {
                                                                                                                                                                     value: `note`,
-                                                                                                                                                                    children: `Note`,
+                                                                                                                                                                    children: language === `fa` ? `یادداشت` : `Note`,
                                                                                                                                                                 },
                                                                                                                                                             ),
                                                                                                                                                         ],
@@ -17254,7 +17304,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                 `textarea`,
                                                                                                                                                 {
                                                                                                                                                     className: `textarea`,
-                                                                                                                                                    placeholder: `Describe the follow-up...`,
+                                                                                                                                                    placeholder: language === `fa` ? `شرح پیگیری را وارد کنید...` : `Describe the follow-up...`,
                                                                                                                                                     value: ut,
                                                                                                                                                     onChange:
                                                                                                                                                         (
@@ -17274,7 +17324,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                 `label`,
                                                                                                                                                 {
                                                                                                                                                     className: `label`,
-                                                                                                                                                    children: `Follow-up Date`,
+                                                                                                                                                    children: language === `fa` ? `تاریخ پیگیری` : `Follow-up Date`,
                                                                                                                                                 },
                                                                                                                                             ),
                                                                                                                                             x.jsx(
@@ -17298,7 +17348,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                 `label`,
                                                                                                                                                 {
                                                                                                                                                     className: `label`,
-                                                                                                                                                    children: `Follow-up Status`,
+                                                                                                                                                    children: language === `fa` ? `وضعیت پیگیری` : `Follow-up Status`,
                                                                                                                                                 },
                                                                                                                                             ),
                                                                                                                                             x.jsxs(
@@ -17321,14 +17371,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                                 `option`,
                                                                                                                                                                 {
                                                                                                                                                                     value: `pending`,
-                                                                                                                                                                    children: `Pending`,
+                                                                                                                                                                    children: language === `fa` ? `در انتظار` : `Pending`,
                                                                                                                                                                 },
                                                                                                                                                             ),
                                                                                                                                                             x.jsx(
                                                                                                                                                                 `option`,
                                                                                                                                                                 {
                                                                                                                                                                     value: `completed`,
-                                                                                                                                                                    children: `Completed`,
+                                                                                                                                                                    children: language === `fa` ? `تکمیل‌شده` : (language === `fa` ? `تکمیل‌شده` : `Completed`),
                                                                                                                                                                 },
                                                                                                                                                             ),
                                                                                                                                                         ],
@@ -17343,8 +17393,8 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                         it,
                                                                                                                                                     children:
                                                                                                                                                         it
-                                                                                                                                                            ? `Saving...`
-                                                                                                                                                            : `Save Follow-up`,
+                                                                                                                                                            ? (language === `fa` ? `در حال ذخیره...` : `Saving...`)
+                                                                                                                                                            : (language === `fa` ? `ذخیره پیگیری` : `Save Follow-up`),
                                                                                                                                                 },
                                                                                                                                             ),
                                                                                                                                         ],
@@ -17362,14 +17412,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                             x.jsx(
                                                                                                                                 `h4`,
                                                                                                                                 {
-                                                                                                                                    children: `Previous Activities`,
+                                                                                                                                    children: language === `fa` ? `فعالیت‌های قبلی` : `Previous Activities`,
                                                                                                                                 },
                                                                                                                             ),
                                                                                                                             rt
                                                                                                                                 ? x.jsx(
                                                                                                                                       `p`,
                                                                                                                                       {
-                                                                                                                                          children: `Loading follow-ups...`,
+                                                                                                                                          children: language === `fa` ? `در حال بارگذاری پیگیری‌ها...` : `Loading follow-ups...`,
                                                                                                                                       },
                                                                                                                                   )
                                                                                                                                 : tt.length ===
@@ -17378,7 +17428,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                         `p`,
                                                                                                                                         {
                                                                                                                                             className: `empty-state`,
-                                                                                                                                            children: `No follow-up history yet.`,
+                                                                                                                                            children: language === `fa` ? `هنوز سابقه پیگیری وجود ندارد.` : `No follow-up history yet.`,
                                                                                                                                         },
                                                                                                                                     )
                                                                                                                                   : tt.map(
@@ -17399,7 +17449,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                                             x.jsx(
                                                                                                                                                                                 `strong`,
                                                                                                                                                                                 {
-                                                                                                                                                                                    children: `Type:`,
+                                                                                                                                                                                    children: language === `fa` ? `نوع:` : `Type:`,
                                                                                                                                                                                 },
                                                                                                                                                                             ),
                                                                                                                                                                             ` `,
@@ -17422,7 +17472,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                                             x.jsx(
                                                                                                                                                                                 `strong`,
                                                                                                                                                                                 {
-                                                                                                                                                                                    children: `Description:`,
+                                                                                                                                                                                    children: language === `fa` ? `شرح:` : `Description:`,
                                                                                                                                                                                 },
                                                                                                                                                                             ),
                                                                                                                                                                             ` `,
@@ -17438,7 +17488,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                                             x.jsx(
                                                                                                                                                                                 `strong`,
                                                                                                                                                                                 {
-                                                                                                                                                                                    children: `Date:`,
+                                                                                                                                                                                    children: language === `fa` ? `تاریخ:` : `Date:`,
                                                                                                                                                                                 },
                                                                                                                                                                             ),
                                                                                                                                                                             ` `,
@@ -17456,14 +17506,14 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                                                                                             x.jsx(
                                                                                                                                                                                 `strong`,
                                                                                                                                                                                 {
-                                                                                                                                                                                    children: `Status:`,
+                                                                                                                                                                                    children: language === `fa` ? `وضعیت:` : `Status:`,
                                                                                                                                                                                 },
                                                                                                                                                                             ),
                                                                                                                                                                             ` `,
                                                                                                                                                                             e.status ===
                                                                                                                                                                             `pending`
-                                                                                                                                                                                ? `Pending`
-                                                                                                                                                                                : `Completed`,
+                                                                                                                                                                                ? (language === `fa` ? `در انتظار` : `Pending`)
+                                                                                                                                                                                : (language === `fa` ? `تکمیل‌شده` : `Completed`),
                                                                                                                                                                         ],
                                                                                                                                                                 },
                                                                                                                                                             ),
@@ -17511,7 +17561,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                             e -
                                                                                                             1,
                                                                                                     ),
-                                                                                            children: `Previous`,
+                                                                                            children: language === `fa` ? `قبلی` : `Previous`,
                                                                                         },
                                                                                     ),
                                                                                     x.jsxs(
@@ -17519,9 +17569,9 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                         {
                                                                                             children:
                                                                                                 [
-                                                                                                    `Page `,
+                                                                                                    language === `fa` ? `صفحه ` : `Page `,
                                                                                                     fe,
-                                                                                                    ` of `,
+                                                                                                    language === `fa` ? ` از ` : ` of `,
                                                                                                     D,
                                                                                                 ],
                                                                                         },
@@ -17543,7 +17593,7 @@ b.createRoot(document.getElementById(`app`)).render(
                                                                                                             e +
                                                                                                             1,
                                                                                                     ),
-                                                                                            children: `Next`,
+                                                                                            children: language === `fa` ? `بعدی` : `Next`,
                                                                                         },
                                                                                     ),
                                                                                 ],
