@@ -29,6 +29,8 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 
 COPY Caddyfile /etc/caddy/Caddyfile
 
+RUN setcap -r /usr/local/bin/frankenphp
+
 USER www-data
 
 EXPOSE 10000
