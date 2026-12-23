@@ -25,3 +25,11 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local backups and internal project notes
+*.bak
+AGENTS.md
+CLAUDE.md
+app-build-backup.js
+app-recovery-test.js
+app.jsx.damaged-backup.txt
